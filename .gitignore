@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+env/
+
+# 图片生成物（不提交）
+*.png
+*.jpg
+
+# 系统
+.DS_Store
+Thumbs.db
