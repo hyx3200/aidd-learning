@@ -4,9 +4,12 @@ __pycache__/
 .venv/
 env/
 
-# 图片生成物（不提交）
+# 图片/构象生成物（不提交）
 *.png
 *.jpg
+*.sdf
+*.mol2
+*.xyz
 
 # 系统
 .DS_Store
