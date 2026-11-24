@@ -1,0 +1,9 @@
+metric,value
+n_rows,500.0
+n_invalid,0.0
+n_unique,500.0
+n_duplicates,0.0
+mw_mean,389.66
+mw_max,1081.3949999999995
+logp_median,3.0117000000000016
+hbd_max,16.0
