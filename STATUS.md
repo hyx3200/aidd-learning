@@ -18,6 +18,7 @@
 - W3 Day 3：NumPy dtype、内存与向量化（3.1–3.5 完成；元数据 2.08 → 1.88 MB；指纹矩阵转 int8；踩坑：int8 累加溢出会静默算错）✅
 - W3 Day 4：`aidd` 包 + `pipeline.py` CLI（500 条跑通，无无效无重复；产物 `data/clean.csv` 与 `data/quality_report.csv` 8 项指标；踩坑：`pipeline.py` 误建在包内导致 `ModuleNotFoundError`，应放项目根目录）✅
 - W3 Day 5：pytest 7 用例全绿（chem 4 + data_utils 3）、`pytest.ini`（pythonpath）、`requirements.txt` 版本锁定、README 增补 W3 段、`.gitignore` 排除产物；收尾简化 `pipeline.py` 无效判断 ✅
+- W3 总结：`notes/week3.md`（完成度对照、产出清单、踩坑清单、3 个口述题答案；时间投入待填）✅
 - W3 资料：`docs/week3_handbook.md`（五天详细讲解）与 `PLAN/week3.md`（整体框架 + 分步计划）已就绪 ✅
 
 ## 未完成
@@ -27,8 +28,9 @@
 
 ## 下一步
 
-1. W3 已收官，新对话先读本文件，再制定 W4 计划
-2. 可选复习：`python -m pytest -q` 验证环境仍可复现
+1. W3 已收官（含 `notes/week3.md` 复盘），W4 草案已出：sklearn 随机森林预测 ESOL 溶解度，待确认
+2. 确认后从 `PLAN/week4.md` Day 1 开始；前置依赖：scikit-learn、matplotlib、joblib
+3. 可选复习：`python -m pytest -q` 验证环境仍可复现
 
 ## 待填数据（W2 总结用）
 
