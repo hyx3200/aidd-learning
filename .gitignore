@@ -14,3 +14,10 @@ env/
 # 系统
 .DS_Store
 Thumbs.db
+# 生成物目录
+molecules/
+
+# 测试与运行产物
+.pytest_cache/
+data/clean.csv
+run.log

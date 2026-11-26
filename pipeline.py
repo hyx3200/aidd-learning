@@ -21,31 +21,21 @@ def main() -> None:
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path("data").mkdir(parents=True, exist_ok=True)
 
-    # TODO 4.5-1：读入并截取前 args.count 行
-    df = load_csv(args.input)
-    df = df.head(args.count)
+    df = load_csv(args.input).head(args.count)
     logger.info("读入 %d 行（截取前 %d 行）", len(df), args.count)
 
-    # TODO 4.5-2：clean_smiles → dedup，记录行数变化
     before = len(df)
-    cleaned = clean_smiles(df)
-    if cleaned is not None:
-        df = cleaned
-    after_clean = len(df)
-    logger.info("clean_smiles: %d -> %d 行", before, after_clean)
+    df = clean_smiles(df)
+    logger.info("clean_smiles: %d -> %d 行", before, len(df))
 
-    deduped = dedup(df)
-    if deduped is not None:
-        df = deduped
-    after_dedup = len(df)
-    logger.info("dedup: %d -> %d 行", after_clean, after_dedup)
-    clean_df = df
+    before = len(df)
+    df = dedup(df)
+    logger.info("dedup: %d -> %d 行", before, len(df))
 
-    # TODO 4.5-3：quality_report，保存 args.out 与 data/quality_report.csv
-    save_csv(clean_df, args.out)
+    save_csv(df, args.out)
     logger.info("清洗结果已保存到 %s", args.out)
 
-    report = quality_report(clean_df)
+    report = quality_report(df)
     report_df = pd.DataFrame({
         "metric": list(report.keys()),
         "value": list(report.values())
