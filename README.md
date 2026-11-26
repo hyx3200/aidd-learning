@@ -8,7 +8,7 @@ AI 制药方向学习记录。第一周：环境搭建 → RDKit 基础 → Git 
 - inchi_convert.py     # SMILES ↔ InChI / InChIKey 互转
 - conformer.py         # SMILES → 3D 构象 + 力场优化 + SDF 导出
 - review_test.py       # 闭卷复盘自测
-- docs/week1.md        # 第一周复盘笔记
+- notes/week1.md        # 第一周复盘笔记
 - molecules/           # 生成物（不提交）
 
 ## 环境
