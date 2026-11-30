@@ -21,4 +21,11 @@ print("标准化后:", len(df))
 df = dedup(df)
 print("去重后:", len(df))
 df.to_csv("data/esol_clean.csv", index=False)
-# TODO 1.3-2：保存到 data/esol_clean.csv（index=False）
+
+from sklearn.model_selection import train_test_split
+
+train_df, test_df = train_test_split(df, test_size=0.2, random_state=42)
+print("训练集:", len(train_df))
+print("测试集:", len(test_df))
+train_df.to_csv("data/esol_train.csv", index=False)
+test_df.to_csv("data/esol_test.csv", index=False)

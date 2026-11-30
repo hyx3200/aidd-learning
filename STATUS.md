@@ -4,8 +4,8 @@
 > 更新规则：只写事实，不写计划；计划去 `PLAN/weekN.md` 看。
 
 - 更新时间：2026-11-30
-- 当前周次：W4 Day 1 已完成
-- 本周成果：ESOL 数据就绪（1117 条，train 902 / test 226）
+- 当前周次：W4 Day 2 已完成
+- 本周成果：ESOL 数据就绪（1117 条，train 893 / test 224），Day 2 特征矩阵 X=(893, 2048) int8
 - 当前卡点：无
 
 ## 已完成
@@ -21,17 +21,18 @@
 - W3 总结：`notes/week3.md`（完成度对照、产出清单、踩坑清单、3 个口述题答案；时间投入待填）✅
 - W3 资料：`docs/week3_handbook.md`（五天详细讲解）与 `PLAN/week3.md`（整体框架 + 分步计划）已就绪 ✅
 
-- W4 Day 1：ESOL 数据获取与准备（1128 → 1117，train 902 / test 226；y 均值 -3.05、std 2.10；依赖 sklearn/matplotlib/joblib 已装）✅
+- W4 Day 1：ESOL 数据获取与准备（1128 → 1117，train 893 / test 224；y 均值 -3.05、std 2.10；依赖 sklearn/matplotlib/joblib 已装）✅
+- W4 Day 2：指纹特征 + 随机森林基线（X=(893,2048) int8 1.83 MB；fit/predict 跑通，前 5 条预测误差 0.1~1.3）✅
 
 ## 未完成
 
-- W4 Day 2–5：模型、指标、工程化、测试交付
+- W4 Day 3–5：指标、工程化、测试交付
 - W2 总结正文：完成度对照表、时间投入、产出清单、踩坑清单（数据已具备，待填表）
 
 ## 下一步
 
-1. W4 Day 2：Morgan 指纹 → int8 特征矩阵 → RandomForestRegressor 跑通 fit/predict，见 `PLAN/week4.md`
-2. Day 1 自答三问填进 `notes/week4.md`（回归/分类、X/y、为何先划分）
+1. W4 Day 3：RMSE / MAE / R²，训练集 vs 测试集对比，预测散点图，验收测试集 RMSE < 1.5
+2. 指标计算见 `PLAN/week4.md`；注意 `mean_squared_error` 的平方根参数随版本变化
 
 ## 待填数据（W2 总结用）
 
