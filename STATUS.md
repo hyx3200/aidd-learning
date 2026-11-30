@@ -3,9 +3,9 @@
 > 唯一进度真相源。每天结束前更新，每次新对话第一件事是读它。
 > 更新规则：只写事实，不写计划；计划去 `PLAN/weekN.md` 看。
 
-- 更新时间：2026-11-26
-- 当前周次：W3 已完成，等待 W4 计划
-- 本周成果：`aidd` 包 + `pipeline.py` CLI + pytest 7 用例全绿 + requirements/README 交付
+- 更新时间：2026-11-30
+- 当前周次：W4 Day 1 已完成
+- 本周成果：ESOL 数据就绪（1117 条，train 902 / test 226）
 - 当前卡点：无
 
 ## 已完成
@@ -21,16 +21,17 @@
 - W3 总结：`notes/week3.md`（完成度对照、产出清单、踩坑清单、3 个口述题答案；时间投入待填）✅
 - W3 资料：`docs/week3_handbook.md`（五天详细讲解）与 `PLAN/week3.md`（整体框架 + 分步计划）已就绪 ✅
 
+- W4 Day 1：ESOL 数据获取与准备（1128 → 1117，train 902 / test 226；y 均值 -3.05、std 2.10；依赖 sklearn/matplotlib/joblib 已装）✅
+
 ## 未完成
 
-- W4：待制定计划
+- W4 Day 2–5：模型、指标、工程化、测试交付
 - W2 总结正文：完成度对照表、时间投入、产出清单、踩坑清单（数据已具备，待填表）
 
 ## 下一步
 
-1. W3 已收官（含 `notes/week3.md` 复盘），W4 草案已出：sklearn 随机森林预测 ESOL 溶解度，待确认
-2. 确认后从 `PLAN/week4.md` Day 1 开始；前置依赖：scikit-learn、matplotlib、joblib
-3. 可选复习：`python -m pytest -q` 验证环境仍可复现
+1. W4 Day 2：Morgan 指纹 → int8 特征矩阵 → RandomForestRegressor 跑通 fit/predict，见 `PLAN/week4.md`
+2. Day 1 自答三问填进 `notes/week4.md`（回归/分类、X/y、为何先划分）
 
 ## 待填数据（W2 总结用）
 
