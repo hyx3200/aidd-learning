@@ -23,16 +23,18 @@
 
 - W4 Day 1：ESOL 数据获取与准备（1128 → 1117，train 893 / test 224；y 均值 -3.05、std 2.10；依赖 sklearn/matplotlib/joblib 已装）✅
 - W4 Day 2：指纹特征 + 随机森林基线（X=(893,2048) int8 1.83 MB；fit/predict 跑通，前 5 条预测误差 0.1~1.3）✅
+- W4 Day 3：评估指标（训练 RMSE 0.5132 / R² 0.9404；测试 RMSE 1.0829 / MAE 0.8038 / R² 0.7231，达标 <1.5；散点图 `data/pred_vs_true.png`）✅
 
 ## 未完成
 
-- W4 Day 3–5：指标、工程化、测试交付
+- W4 Day 4–5：工程化（features/model/train CLI）、测试与交付
 - W2 总结正文：完成度对照表、时间投入、产出清单、踩坑清单（数据已具备，待填表）
 
 ## 下一步
 
-1. W4 Day 3：RMSE / MAE / R²，训练集 vs 测试集对比，预测散点图，验收测试集 RMSE < 1.5
-2. 指标计算见 `PLAN/week4.md`；注意 `mean_squared_error` 的平方根参数随版本变化
+1. W4 Day 4：`aidd/features.py` + `aidd/model.py`，`train.py` CLI，保存模型与 `data/metrics.csv`
+2. 优化方向（可选）：`max_depth` / `min_samples_leaf` 网格，观察测试 RMSE 是否下降
+3. Day 3 思考题待自己回答：极端值的误判方向哪个代价更大
 
 ## 待填数据（W2 总结用）
 
