@@ -24,10 +24,11 @@
 - W4 Day 1：ESOL 数据获取与准备（1128 → 1117，train 893 / test 224；y 均值 -3.05、std 2.10；依赖 sklearn/matplotlib/joblib 已装）✅
 - W4 Day 2：指纹特征 + 随机森林基线（X=(893,2048) int8 1.83 MB；fit/predict 跑通，前 5 条预测误差 0.1~1.3）✅
 - W4 Day 3：评估指标（训练 RMSE 0.5132 / R² 0.9404；测试 RMSE 1.0829 / MAE 0.8038 / R² 0.7231，达标 <1.5；散点图 `data/pred_vs_true.png`）✅
+- W4 Day 4：工程化（`aidd/features.py` + `aidd/model.py` + `train.py` CLI；产物 `models/rf.joblib` 1.73 MB、`data/metrics.csv`；超参对比 50/100/300，测试 RMSE 1.09/1.08/1.09，差异在噪声内）✅
 
 ## 未完成
 
-- W4 Day 4–5：工程化（features/model/train CLI）、测试与交付
+- W4 Day 5：pytest 补 features/model 测试、README 更新、复盘
 - W2 总结正文：完成度对照表、时间投入、产出清单、踩坑清单（数据已具备，待填表）
 
 ## 下一步

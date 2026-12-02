@@ -45,6 +45,27 @@
 
 ⟨待填：真实 -9 预测 -6，误判为难溶 vs 误判为可溶，哪个代价更大？⟩
 
-## Day 4–5
+## Day 4 记录
 
-⟨待续⟩
+- `aidd/features.py`：`FP_SIZE`/`RADIUS`/`TARGET` 提为模块常量，`smiles_to_fp` 解析失败返回 `None`，`build_features` 用 `zip` 配对保证 X/y 对齐
+- `aidd/model.py`：`train_model` / `evaluate` / `save_model` / `load_model`；`joblib.dump(compress=3)`，模型 1.73 MB
+- 浮点比较坑：模型存取后 `np.array_equal` 返回 False，实际差异 1.8e-15（`n_jobs=-1` 并行求和顺序不同），应用 `np.allclose`
+- `train.py` 入口脚本必须放项目根目录，放 `aidd/` 里 `import aidd` 会失败
+- 超参数对比（同一划分）：
+
+| n_estimators | train RMSE | test RMSE | test R² |
+|---|---|---|---|
+| 50 | 0.5197 | 1.0925 | 0.7182 |
+| 100 | 0.5132 | **1.0829** | 0.7231 |
+| 300 | 0.5072 | 1.0933 | 0.7178 |
+
+- 结论：训练集随树数单调变好，测试集在 100 附近见底，300 反而略差；差距 0.01 属于单次划分的噪声，不能据此断言谁更好。要下结论需交叉验证或多次重复划分
+- 产物：`data/metrics.csv`（train/test 两行）、`models/rf.joblib`
+
+## Day 4 思考题（自己的判断）
+
+⟨待填：300 棵树训练集更好但测试集更差，说明什么？⟩
+
+## Day 5
+
+⟨待续：pytest 测试 features/model、README/STATUS 更新、复盘⟩
