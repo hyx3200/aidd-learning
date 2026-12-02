@@ -21,6 +21,7 @@ molecules/
 .pytest_cache/
 data/clean.csv
 run.log
+models/
 
 # 数据集（体积大，可由 build_dataset.py 重新生成）
 chembl_dataset.csv
