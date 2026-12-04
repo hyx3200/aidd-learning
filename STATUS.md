@@ -3,9 +3,9 @@
 > 唯一进度真相源。每天结束前更新，每次新对话第一件事是读它。
 > 更新规则：只写事实，不写计划；计划去 `PLAN/weekN.md` 看。
 
-- 更新时间：2026-11-30
-- 当前周次：W4 Day 2 已完成
-- 本周成果：ESOL 数据就绪（1117 条，train 893 / test 224），Day 2 特征矩阵 X=(893, 2048) int8
+- 更新时间：2026-12-04
+- 当前周次：W4 已完成
+- 本周成果：ESOL 随机森林基线可用（测试 RMSE 1.0829、R² 0.7231），工程化与测试齐备（18 passed）
 - 当前卡点：无
 
 ## 已完成
@@ -25,16 +25,16 @@
 - W4 Day 2：指纹特征 + 随机森林基线（X=(893,2048) int8 1.83 MB；fit/predict 跑通，前 5 条预测误差 0.1~1.3）✅
 - W4 Day 3：评估指标（训练 RMSE 0.5132 / R² 0.9404；测试 RMSE 1.0829 / MAE 0.8038 / R² 0.7231，达标 <1.5；散点图 `data/pred_vs_true.png`）✅
 - W4 Day 4：工程化（`aidd/features.py` + `aidd/model.py` + `train.py` CLI；产物 `models/rf.joblib` 1.73 MB、`data/metrics.csv`；超参对比 50/100/300，测试 RMSE 1.09/1.08/1.09，差异在噪声内）✅
+- W4 Day 5：测试与交付（新增 `test_features.py` 8 用例 + `test_model.py` 3 用例，全量 18 passed；测试抓出空 SMILES 返回全 0 指纹的真 bug 并修复；README 补 W4 章节；`notes/week4.md` 完成复盘）✅
 
 ## 未完成
 
-- W4 Day 5：pytest 补 features/model 测试、README 更新、复盘
 - W2 总结正文：完成度对照表、时间投入、产出清单、踩坑清单（数据已具备，待填表）
 
 ## 下一步
 
-1. W4 Day 4：`aidd/features.py` + `aidd/model.py`，`train.py` CLI，保存模型与 `data/metrics.csv`
-2. 优化方向（可选）：`max_depth` / `min_samples_leaf` 网格，观察测试 RMSE 是否下降
+1. W5 计划待制定：交叉验证、更多特征/模型（建议方向：`max_depth` / `min_samples_leaf`、KFold、描述符 + 指纹拼接）
+2. 可选优化：针对极端溶解度收缩问题，尝试 `ExtraTrees`、梯度提升或对数变换后的目标加权
 3. Day 3 思考题待自己回答：极端值的误判方向哪个代价更大
 
 ## 待填数据（W2 总结用）
