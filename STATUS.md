@@ -3,9 +3,9 @@
 > 唯一进度真相源。每天结束前更新，每次新对话第一件事是读它。
 > 更新规则：只写事实，不写计划；计划去 `PLAN/weekN.md` 看。
 
-- 更新时间：2026-12-04
-- 当前周次：W4 已完成
-- 本周成果：ESOL 随机森林基线可用（测试 RMSE 1.0829、R² 0.7231），工程化与测试齐备（18 passed）
+- 更新时间：2026-12-12
+- 当前周次：W5 已完成
+- 本周成果：三方案 × 两预处理在 5 折 CV 下完成对比（最优 C_both/raw RMSE 0.7937）；配对 t 检验 5 组全部通过 Bonferroni 校正；`build_matrix` + `train.py --features` 工程化落地，测试集 RMSE 0.7509（R² 0.8669）
 - 当前卡点：无
 
 ## 已完成
@@ -27,15 +27,24 @@
 - W4 Day 4：工程化（`aidd/features.py` + `aidd/model.py` + `train.py` CLI；产物 `models/rf.joblib` 1.73 MB、`data/metrics.csv`；超参对比 50/100/300，测试 RMSE 1.09/1.08/1.09，差异在噪声内）✅
 - W4 Day 5：测试与交付（新增 `test_features.py` 8 用例 + `test_model.py` 3 用例，全量 18 passed；测试抓出空 SMILES 返回全 0 指纹的真 bug 并修复；README 补 W4 章节；`notes/week4.md` 完成复盘）✅
 
+- W5 Day 1：描述符特征（`aidd/descriptors.py`，12 个 RDKit 描述符；`build_descriptors(esol_train)` → `(893, 12) float64`，`np.isfinite` 全 True；`BalabanJ` 可能出 nan，用 `np.nan_to_num` 清洗）✅
+- W5 Day 2：三方案 × 两预处理的 test 集初探（A 指纹 2048 / B 描述符 12 / C 拼接 2060；发现对稀疏 0/1 指纹缩放显著变差；此步误用 test 挑缩放，Day 3 已纠正）✅
+- W5 Day 3：5 折交叉验证复核（训练集内 `KFold(5, shuffle, 42)`：A raw 1.2622、B raw 0.9671、C raw 0.8441、C scaled 1.1897；配对 t 检验 B−C t=3.64、A−B t=5.70；建立"不用 ± 重叠判断"的规矩）✅
+- W5 Day 4a：特征选择实验（`VarianceThreshold(0)` 删 264 位恒定指纹，分数 0.7937 完全不变；`SelectFromModel` Top-256 反而恶化到 0.8512；CV 外选特征使分数虚高 0.029）✅
+- W5 Day 4b：工程化（`build_matrix(df, features)` 三方案统一入口 + `--features {fp,desc,both}`；输出按方案命名；`--features fp` 复现 W4 的 1.0829/0.8038/0.7231 证明重构行为保持）✅
+- W5 Day 5：汇总交付（`data/feature_comparison.csv` 6 行、`feature_comparison.png`；5 组配对 t 检验全部 p<0.01；`notes/week5.md` + `notes/week5_functions.md`；README/STATUS 更新）✅
+
 ## 未完成
 
 - W2 总结正文：完成度对照表、时间投入、产出清单、踩坑清单（数据已具备，待填表）
+- W5 待自答：Day 5 的 4 道自测题（CV vs test 冲突、t 符号、多重比较、嵌套 CV）尚未写下答案
+- W5 已知局限：`alpha=10` 的选择与评估共用同一套折，已用嵌套 CV 实测偏差为 0（5 折均选中 alpha=10），但 W6 扫多维超参时须改用嵌套 CV
 
 ## 下一步
 
-1. W5 计划待制定：交叉验证、更多特征/模型（建议方向：`max_depth` / `min_samples_leaf`、KFold、描述符 + 指纹拼接）
-2. 可选优化：针对极端溶解度收缩问题，尝试 `ExtraTrees`、梯度提升或对数变换后的目标加权
-3. Day 3 思考题待自己回答：极端值的误判方向哪个代价更大
+1. 制定 W6 计划：超参数调优（`GridSearchCV` / `RandomizedSearchCV`）、`max_depth` / `min_samples_leaf`、嵌套 CV
+2. 待补：W2 总结正文
+3. 可选优化：调整 `fpSize`（当前 2048 有 264 位从未命中）；针对极端溶解度收缩问题尝试梯度提升
 
 ## 待填数据（W2 总结用）
 

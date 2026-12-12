@@ -132,6 +132,7 @@ train.py               # 命令行入口（项目根目录）
 
 ```powershell
 python train.py
+python train.py --features desc
 python train.py --n-estimators 300 --metrics data/metrics_300.csv
 ```
 
@@ -139,14 +140,15 @@ python train.py --n-estimators 300 --metrics data/metrics_300.csv
 |---|---|---|
 | `--train` | `data/esol_train.csv` | 训练集 |
 | `--test` | `data/esol_test.csv` | 测试集 |
-| `--model` | `models/rf.joblib` | 模型输出路径 |
-| `--metrics` | `data/metrics.csv` | 指标输出路径 |
+| `--features` | `both` | 特征方案：`fp` / `desc` / `both`（W5 新增） |
+| `--model` | `models/rf_{features}.joblib` | 模型输出路径（W5 起按方案命名） |
+| `--metrics` | `data/metrics_{features}.csv` | 指标输出路径（W5 起按方案命名） |
 | `--n-estimators` | `100` | 树的数量 |
 
 ### 产物与结果
 
-- `models/rf.joblib`：约 1.7 MB，`joblib` 压缩存储
-- `data/metrics.csv`：train / test 两行指标
+- `models/rf_{features}.joblib`：约 1.7 MB，`joblib` 压缩存储
+- `data/metrics_{features}.csv`：train / test 两行指标，含 `features` 列
 
 | 划分 | RMSE | MAE | R² |
 |---|---|---|---|
@@ -154,3 +156,71 @@ python train.py --n-estimators 300 --metrics data/metrics_300.csv
 | 测试集 | **1.0829** | 0.8038 | 0.7231 |
 
 验收线测试集 RMSE < 1.5，已达标。树数 50/100/300 的测试 RMSE 分别为 1.09/1.08/1.09，差异在单次划分噪声内，故取 100。
+
+## W5：特征工程与方案对比
+
+在指纹之外引入 12 个 RDKit 描述符，用 5 折交叉验证 + 配对 t 检验比较三种特征方案。
+
+### 新增模块
+
+```
+aidd/
+├── descriptors.py     # DESCRIPTOR_FUNCS / build_descriptors（12 个描述符）
+└── features.py        # 新增 SCHEME_CHOICES / build_matrix
+w5_day2.py ~ w5_day5.py  # 周内实验脚本，非稳定接口，勿当 API 使用
+```
+
+### 三种特征方案
+
+| 参数值 | 内容 | 维度 | dtype |
+|---|---|---|---|
+| `fp` | Morgan 指纹 | 2048 | int8 |
+| `desc` | 12 个 RDKit 描述符 | 12 | float64 |
+| `both` | 两者按列拼接 | 2060 | float64 |
+
+### 关键结论
+
+5 折 CV（训练集内，`Ridge(alpha=10)`，`KFold(5, shuffle, seed=42)`）：
+
+| 方案 | 预处理 | CV RMSE |
+|---|---|---|
+| A: fp | raw | 1.2206 ± 0.0937 |
+| B: desc | raw | 0.9664 ± 0.0802 |
+| **C: both** | **raw** | **0.7937 ± 0.0510** |
+| C: both | scaled | 1.0489 ± 0.0767 |
+| A: fp | scaled | 1.6360 ± 0.1104 |
+
+1. **C 方案不缩放最优**；对稀疏 0/1 指纹做 `StandardScaler` 显著变差
+2. 配对 t 检验（vs C/raw）5 组全部显著，且通过 Bonferroni 校正（最大 p=0.0032 < 0.01）
+3. **特征选择是负收益**：`VarianceThreshold` 删 264 位常量指纹后分数不变（0.7937）；`SelectFromModel` 只留 Top-256 反而变差到 0.8512
+4. 特征选择若放在 CV 外（用全量数据选）会让分数虚高 0.029
+
+### 测试集结果（只报告一次）
+
+| `--features` | 测试 RMSE | 测试 MAE | 测试 R² |
+|---|---|---|---|
+| `fp` | 1.0829 | 0.8038 | 0.7231 |
+| `desc` | 0.7528 | 0.5245 | 0.8662 |
+| **`both`** | **0.7509** | **0.5188** | **0.8669** |
+
+### 产物
+
+| 文件 | 内容 |
+|---|---|
+| `data/feature_comparison.csv` | 3 方案 × 2 预处理的 CV 汇总（6 行） |
+| `data/feature_comparison.png` | 对比条形图（含误差棒） |
+| `data/metrics_{features}.csv` | 各方案的 train/test 指标 |
+| `models/rf_{features}.joblib` | 各方案模型 |
+
+复现：
+
+```powershell
+python w5_day5.py                              # 生成对比表与图
+python train.py --features both                # 训练 + 评估 + 落盘
+```
+
+### 设计约束
+
+- `build_matrix` **只做无状态构造**；`StandardScaler` / `VarianceThreshold` / `SelectFromModel` 必须放进 pipeline，否则会在 train/test 上各 `fit` 一次造成泄漏
+- 模型产物按方案命名，避免三种方案互相覆盖；`metrics.csv` 带 `features` 列，保证可追溯
+- `data/metrics_*.csv` 已在 `.gitignore` 中，不入库

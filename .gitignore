@@ -27,3 +27,4 @@ models/
 chembl_dataset.csv
 chembl_fingerprints.csv
 data/esol_*.csv
+data/metrics_*.csv

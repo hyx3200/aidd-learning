@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from aidd.features import build_features
+from aidd.features import SCHEME_CHOICES, build_matrix
 from aidd.model import evaluate, save_model, train_model
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -16,17 +16,24 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="训练 ESOL 溶解度模型")
     parser.add_argument("--train", default="data/esol_train.csv")
     parser.add_argument("--test", default="data/esol_test.csv")
-    parser.add_argument("--model", default="models/rf.joblib")
-    parser.add_argument("--metrics", default="data/metrics.csv")
+    parser.add_argument("--features", default="both", choices=SCHEME_CHOICES,
+                        help="特征方案：fp=仅指纹，desc=仅描述符，both=拼接")
+    parser.add_argument("--model", default=None)
+    parser.add_argument("--metrics", default=None)
     parser.add_argument("--n-estimators", type=int, default=100)
     args = parser.parse_args()
 
+    # 默认输出路径带上方案名，避免三种方案互相覆盖
+    args.model = args.model or f"models/rf_{args.features}.joblib"
+    args.metrics = args.metrics or f"data/metrics_{args.features}.csv"
+
     train_df = pd.read_csv(args.train)
     test_df = pd.read_csv(args.test)
-    X_train, y_train = build_features(train_df)
-    X_test, y_test = build_features(test_df)
+    X_train, y_train = build_matrix(train_df, args.features)
+    X_test, y_test = build_matrix(test_df, args.features)
 
-    logger.info("train X=%s, test X=%s", X_train.shape, X_test.shape)
+    logger.info("features=%s | train X=%s, test X=%s",
+                args.features, X_train.shape, X_test.shape)
 
     model = train_model(X_train, y_train, n_estimators=args.n_estimators)
 
@@ -42,8 +49,8 @@ def main() -> None:
     save_model(model, args.model)
 
     metrics_df = pd.DataFrame([
-        {"split": "train", **train_metrics},
-        {"split": "test",  **test_metrics},
+        {"split": "train", "features": args.features, **train_metrics},
+        {"split": "test",  "features": args.features, **test_metrics},
     ])
     Path(args.metrics).parent.mkdir(parents=True, exist_ok=True)
     metrics_df.to_csv(args.metrics, index=False)
