@@ -7,6 +7,8 @@
 - 当前周次：W5 已完成
 - 本周成果：三方案 × 两预处理在 5 折 CV 下完成对比（最优 C_both/raw RMSE 0.7937）；配对 t 检验 5 组全部通过 Bonferroni 校正；`build_matrix` + `train.py --features` 工程化落地，测试集 RMSE 0.7509（R² 0.8669）
 - 当前卡点：无
+- **职业目标（2026-12 确定）**：计算化学平台工程师 / Cheminformatics Engineer（工程核心岗）。首选上海，苏州次之；三年后目标税前上海 ≥18k、苏州 ≥16k（扣税扣租过万）。路线与能力缺口见 `PLAN/roadmap.md`
+- **跨会话恢复**：新对话先读 `STATUS.md` → `PLAN/roadmap.md` → `notes/week5.md` → `notes/midterm_review.md`
 
 ## 已完成
 
@@ -42,9 +44,14 @@
 
 ## 下一步
 
-1. 制定 W6 计划：超参数调优（`GridSearchCV` / `RandomizedSearchCV`）、`max_depth` / `min_samples_leaf`、嵌套 CV
-2. 待补：W2 总结正文
-3. 可选优化：调整 `fpSize`（当前 2048 有 264 位从未命中）；针对极端溶解度收缩问题尝试梯度提升
+1. 进入 W6（计划见 `PLAN/week6.md`）：`GridSearchCV` / 随机搜索 / 树模型超参 / 嵌套 CV，主线是判定"0.79 是否这份数据的天花板"（学习曲线 + 三模型族收敛 + 相似分子对噪声地板）
+2. W7 起转入工程核心主线（见 `PLAN/roadmap.md` 修订版）：SQL/PostgreSQL → Linux/Docker → FastAPI → 分子特征服务 → 管道/CI
+3. 待补：W2 总结正文
+4. 可选优化：调整 `fpSize`（当前 2048 有 264 位从未命中）；针对极端溶解度收缩问题尝试梯度提升
+
+## 计划修订记录
+
+- 2026-12-12：确定目标岗位为「计算化学平台工程师」，W7–W16 由「GNN + 综合项目 + 求职」改为「SQL/Docker/API/管道/CI 工程主线 + 化学信息学纵深 + 一周 GNN 概览」；GNN 由三周压缩为一周，SQL 与 Docker 提前至 W7–W8
 
 ## 待填数据（W2 总结用）
 
