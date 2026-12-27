@@ -224,3 +224,33 @@ python train.py --features both                # 训练 + 评估 + 落盘
 - `build_matrix` **只做无状态构造**；`StandardScaler` / `VarianceThreshold` / `SelectFromModel` 必须放进 pipeline，否则会在 train/test 上各 `fit` 一次造成泄漏
 - 模型产物按方案命名，避免三种方案互相覆盖；`metrics.csv` 带 `features` 列，保证可追溯
 - `data/metrics_*.csv` 已在 `.gitignore` 中，不入库
+
+## W6：调参与"天花板"判定
+
+**结论：瓶颈在数据量，不在模型。**
+
+| 模型 | 最优参数 | CV RMSE |
+|---|---|---|
+| Ridge | `alpha=10` | 0.7937 ± 0.0510 |
+| RandomForest | `depth=20, leaf=1, max_features=0.3` | 0.6601 ± 0.0646 |
+| **HistGB** | `lr=0.2, leaves=10, l2=1.0` | **0.6356 ± 0.0224（嵌套 CV）** |
+
+四条方法学结论：
+
+1. **线性 → 树是质变**（−0.134），**RF → boosting 是量变**（−0.018）
+2. **调参未引入乐观偏差**：嵌套 CV 均值 = 内层最优，偏差 −0.0000
+3. **学习曲线仍在下降**（末段 −0.0269），加数据比继续调参更有价值
+4. 配对检验做多重校正后三族差异均不显著 → 报告给效应量 + CI，不只给 p
+
+复现：
+
+```powershell
+python w6_day1.py   # 单参数网格 + 手工对照
+python w6_day2.py   # 二维网格 / 随机搜索 / 成本对照
+python w6_day3.py   # 三族模型 + 配对 t 检验
+python w6_day4.py   # 扩参 + 嵌套 CV + 学习曲线（约 20 分钟）
+```
+
+产物：`data/learning_curve.png`、`notes/week6.md`、`notes/week6_functions.md`
+
+**注意**：test 集在 W6 全程未使用，所有结论仅由训练集 893 条得出。

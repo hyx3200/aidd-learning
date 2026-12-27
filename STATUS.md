@@ -3,9 +3,9 @@
 > 唯一进度真相源。每天结束前更新，每次新对话第一件事是读它。
 > 更新规则：只写事实，不写计划；计划去 `PLAN/weekN.md` 看。
 
-- 更新时间：2026-12-14
-- 当前周次：W5 已完成
-- 本周成果：三方案 × 两预处理在 5 折 CV 下完成对比（最优 C_both/raw RMSE 0.7937）；配对 t 检验 5 组全部通过 Bonferroni 校正；`build_matrix` + `train.py --features` 工程化落地，测试集 RMSE 0.7509（R² 0.8669）
+- 更新时间：2026-12-27
+- 当前周次：W6 已完成
+- 本周成果：调参与"天花板"判定完成。三族模型 Ridge 0.7937 → RF 0.6601 → HistGB 0.6356（嵌套 CV，调参偏差 −0.0000）；学习曲线末段仍降 0.0269，**确认瓶颈在数据量而非模型**；test 集全周未使用
 - 当前卡点：无
 - **职业目标（2026-12-14 修订）**：入口岗为「数据分析师 / 医药数据分析」（本科可投），三年后转向「计算化学平台工程师」。首选上海，苏州次之。薪资校准：本科 8~13K，硕士 985 约 15K×12（牛客实测），三年后靠跳槽一次达成扣租过万。依据见 `PLAN/jd_analysis.md`
 - **跨会话恢复**：新对话先读 `STATUS.md` → `PLAN/roadmap.md` → `notes/week5.md` → `notes/midterm_review.md`
@@ -36,6 +36,12 @@
 - W5 Day 4b：工程化（`build_matrix(df, features)` 三方案统一入口 + `--features {fp,desc,both}`；输出按方案命名；`--features fp` 复现 W4 的 1.0829/0.8038/0.7231 证明重构行为保持）✅
 - W5 Day 5：汇总交付（`data/feature_comparison.csv` 6 行、`feature_comparison.png`；5 组配对 t 检验全部 p<0.01；`notes/week5.md` + `notes/week5_functions.md`；README/STATUS 更新）✅
 
+- W6 Day 1：`GridSearchCV` 单参数（5 alphas × 5 折）复现 `alpha=10` / 0.7937，与手工 `cross_validate` 逐位一致；确认 `best_score_` 为负、pipeline 参数须写 `ridge__alpha` ✅
+- W6 Day 2：二维网格（`standardscaler: [StandardScaler(), "passthrough"]`）10 组 3.4s；RF 随机搜索 10 组 25.1s（7 倍成本），最优 0.6601；`time.perf_counter` 计时与成本对照 ✅
+- W6 Day 3：树模型专项，RF 扩网格后最优仍为 `max_depth=20`（Day 2 的边界判断被推翻）；HistGB 0.6419 最优；踩坑：`best_params_` 不含构造时固定的 `max_features`，手工重建使 RF 变 0.6952 且让 RF−Ridge 从显著翻成不显著，已改用 `best_estimator_` ✅
+- W6 Day 4：扩参 9 组仅降至 0.6356（收益 0.006）；嵌套 CV（5 外折 × 4 内折）0.6356 ± 0.0224、偏差 −0.0000；学习曲线 5 点末段仍降 0.0269，判定数据量不足；产物 `data/learning_curve.png` ✅
+- W6 Day 5：汇总交付（`notes/week6.md` + `notes/week6_functions.md`、README/STATUS 更新）✅
+
 ## 未完成
 
 - W2 总结正文：完成度对照表、时间投入、产出清单、踩坑清单（数据已具备，待填表）
@@ -44,7 +50,7 @@
 
 ## 下一步
 
-1. 进入 W6（计划见 `PLAN/week6.md`）：`GridSearchCV` / 随机搜索 / 树模型超参 / 嵌套 CV，主线是判定"0.79 是否这份数据的天花板"（学习曲线 + 三模型族收敛 + 相似分子对噪声地板）
+1. 进入 W7：SQL / PostgreSQL + Excel/BI（见 `PLAN/roadmap.md`）。W6 结论提示：若能获取更多溶解度数据，**加数据的收益大于继续调参**
 2. W7 起转入「分析 + 工程」主线（见 `PLAN/roadmap.md` 修订版）：SQL + Excel/BI → Linux/Docker → Web 框架（了解级）→ 分子性质分析报告 + demo → 管道/CI
 3. 待补：W2 总结正文
 4. 可选优化：调整 `fpSize`（当前 2048 有 264 位从未命中）；针对极端溶解度收缩问题尝试梯度提升
